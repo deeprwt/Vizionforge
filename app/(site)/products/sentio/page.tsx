@@ -1,5 +1,3 @@
-"use client"
-
 import Link from "next/link"
 import {
   ArrowRight,
@@ -30,6 +28,20 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardHeader, CardContent, CardTitle, CardDescription } from "@/components/ui/card"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
+import ContentSections, { type ContentSection } from "@/components/seo/content-sections"
+import FaqSection from "@/components/seo/faq-section"
+import PageCta from "@/components/seo/page-cta"
+import JsonLd from "@/components/seo/json-ld"
+import { breadcrumbJsonLd, pageMetadata, type Faq } from "@/lib/seo"
+
+const PATH = "/products/sentio"
+
+export const metadata = pageMetadata({
+  title: "SENTIO — Living Bowtie Risk Analysis Software",
+  description:
+    "SENTIO is bowtie risk analysis and barrier management software for process safety: live barrier health scores and human-gated pre-alerts in under 60 minutes.",
+  path: PATH,
+})
 
 /* ------------------------------------------------------------------ */
 /*  Data                                                               */
@@ -140,6 +152,143 @@ const competitiveTable = [
   { capability: "Open feed architecture", bowtie: "No", sap: "No", cority: "No", sentinel: "No", sentio: "✓ REST adapters" },
 ]
 
+const overview: ContentSection[] = [
+  {
+    heading: "The Gap Between the Diagram and the Site",
+    blocks: [
+      {
+        type: "p",
+        text: "The bowtie method itself is the gold standard for process safety risk analysis — the gap isn't in the methodology, it's in how bowties are maintained. Diagrams are built once in a workshop and rarely touched again until the next annual review. Barrier status is watched manually, with a compliance officer opening a form, selecting “At Risk” from a dropdown, and typing a comment — every update depends on a human noticing something in time. And by the time a pattern of near-misses shows up in a quarterly review, the incident has often already happened, or a threshold has been silently breached for weeks.",
+      },
+      {
+        type: "callout",
+        text: "SENTIO closes this gap with continuous signal intelligence layered on top of human-gated decision making — the diagram stays accurate because it's being watched in real time, not re-validated once a year.",
+      },
+    ],
+  },
+  {
+    heading: "Author: Bowtie Risk Analysis Software Your Team Already Knows",
+    blocks: [
+      {
+        type: "p",
+        text: "The Author layer is a React-based bowtie builder with role-based authoring across four user roles — Risk Manager, Safety Officer, Compliance Officer, and Incident Investigator — moving each bowtie through a six-stage workflow: Draft, Safety Assessment, Compliance Review, Incident Investigation, Final Risk Review, and Released. As bowtie risk analysis software, it includes a full bowtie canvas editor, a barrier assessment table capturing status and comments per barrier, XLS and PDF export, and full version control. Every status selection, comment, and version increment is time-stamped and signed automatically — becoming a BRSR-ready safety evidence chain generated as a side-effect of daily operations rather than a separate compliance exercise.",
+      },
+    ],
+  },
+  {
+    heading: "Watch: Barrier Management Software for Process Safety",
+    blocks: [
+      {
+        type: "p",
+        text: "The Watch layer is where SENTIO earns the word “living.” As barrier management software for process safety, the Sentio Agent ingests real-world signals through a Signal Adapter, runs them through a Bowtie Config Engine and Threshold Engine, and calculates a live Barrier Health Score for every barrier — starting at 100 and reduced by active signals, overdue CAPAs, and recurrence patterns. When a barrier's health score crosses a threshold, an Escalation Flow triggers a pre-alert in under 60 minutes, giving safety teams a real chance to intervene before a barrier fails rather than finding out after an incident review.",
+      },
+      {
+        type: "p",
+        text: "This is the core difference between a bowtie stored as a PDF and true barrier management software for process safety: barriers in SENTIO are continuously scored against live signals, not re-assessed once a quarter from memory.",
+      },
+    ],
+  },
+  {
+    heading: "Review: GRC, Board Reporting, and Audit Trails",
+    blocks: [
+      {
+        type: "p",
+        text: "The Review layer turns barrier health data into governance output. Live KRI dashboards give risk and safety leadership an up-to-date view of barrier performance across sites, CAPA tracking keeps corrective actions visible until closure, and board reporting is auto-generated from live data rather than assembled manually before each board cycle. Because every gate decision in the Author and Watch layers is timestamped, the Review layer also produces a BRSR-ready audit trail that stands up to external compliance review.",
+      },
+    ],
+  },
+  {
+    heading: "Today vs. Sentio",
+    blocks: [
+      {
+        type: "compare",
+        fromLabel: "Today",
+        toLabel: "With SENTIO",
+        rows: [
+          { from: "Manual dropdown selection", to: "Signal-driven status updates" },
+          { from: "Quarterly review cadence", to: "Pre-alerts in under 60 minutes" },
+          { from: "No cross-site patterns", to: "Multi-site pattern detection" },
+          { from: "No audit trail of decisions", to: "Every gate decision timestamped" },
+          { from: "Static bowtie diagrams", to: "A live, signal-driven bowtie" },
+        ],
+      },
+    ],
+  },
+  {
+    heading: "Human Gates: Automation That Doesn't Remove the Human",
+    blocks: [
+      {
+        type: "p",
+        text: "SENTIO is deliberately human-gated rather than fully autonomous. Signal intelligence flags a barrier, but a Risk Manager, Safety Officer, Compliance Officer, or Incident Investigator still makes the call at each of the platform's three human gate checkpoints — Author sign-off, Watch escalation acknowledgment, and Review gate closure. This keeps SENTIO defensible as bowtie risk analysis software in regulated environments where a fully automated risk decision wouldn't hold up to audit scrutiny, while still cutting the time it takes a real signal to reach a human from weeks to under an hour.",
+      },
+    ],
+  },
+  {
+    heading: "Feed Ecosystem: Signals In, Barrier Health Out",
+    blocks: [
+      {
+        type: "p",
+        text: "The Watch layer is only as good as the signals feeding it. SENTIO's Signal Adapter is built to ingest data from the sources process safety teams already have — sensor and SCADA feeds, incident and near-miss logs, CAPA systems, inspection and audit records, and manual observations submitted from the field. Each signal is mapped against the relevant barrier in the Bowtie Config Engine, so a single sensor reading or logged near-miss can immediately move the needle on a barrier's live health score, rather than sitting in a separate system until the next manual review.",
+      },
+    ],
+  },
+  {
+    heading: "Deployment Models: Fit the Platform to Your Stack",
+    blocks: [
+      {
+        type: "p",
+        text: "SENTIO ships in three deployment models so it can slot into whichever enterprise platform a customer has already standardized on. A ServiceNow-native deployment runs on the Now Experience framework and suits organizations that already run ITSM or GRC workflows on ServiceNow. An OutSystems-native deployment runs on OutSystems ODC for enterprises already building low-code applications on that platform. A full-stack deployment — React, Node.js, PostgreSQL, and Docker/Kubernetes — suits organizations that want SENTIO as a standalone platform independent of any existing low-code or ITSM investment.",
+      },
+    ],
+  },
+  {
+    heading: "Why Enterprises Choose a Living Bowtie Platform Over a Static One",
+    blocks: [
+      {
+        type: "p",
+        text: "Most bowtie tools on the market — including BowTieXP and PDF-based workshop outputs — stop at diagramming. They're excellent at capturing a risk model once, but nothing in the tool tells you when a barrier identified in that model is actually degrading in the field. SENTIO is positioned as a living bowtie platform precisely because it treats the bowtie as an operating instrument rather than a document: barrier health scores update continuously, escalations fire automatically, and the diagram itself reflects live signal data instead of the assumptions made in last year's workshop.",
+      },
+    ],
+  },
+  {
+    heading: "Pricing and Roadmap",
+    blocks: [
+      {
+        type: "p",
+        text: "SENTIO is offered through a 6-week pilot engagement, giving safety and risk teams a working deployment of the Author and Watch layers against a real site before committing to a full rollout. Pricing scales by deployment model and number of monitored barriers, with the ServiceNow-native and OutSystems-native options typically priced alongside existing platform licensing, and the full-stack option priced as a standalone SaaS or on-premise deployment. Teams evaluating bowtie risk analysis software are encouraged to book a 30-minute demo to see the Barrier Health Score and escalation flow running against sample signal data before scoping a pilot.",
+      },
+    ],
+  },
+]
+
+const faqs: Faq[] = [
+  {
+    question: "What makes SENTIO a living bowtie platform rather than just bowtie software?",
+    answer:
+      "Most bowtie tools stop at diagramming — SENTIO continuously scores every barrier against live signals through its Watch layer, so the diagram reflects real-time barrier health instead of a static workshop output reviewed once a year.",
+  },
+  {
+    question: "Is SENTIO barrier management software for process safety, or just a risk diagramming tool?",
+    answer:
+      "Both. The Author layer functions as bowtie risk analysis software for building and maintaining the diagram, while the Watch layer functions as barrier management software for process safety, continuously monitoring barrier health against live signals.",
+  },
+  {
+    question: "How fast does SENTIO detect a barrier issue?",
+    answer:
+      "Signal-to-alert time is under 60 minutes. When a barrier's health score crosses a threshold, the Escalation Flow triggers a pre-alert well before the issue would typically surface in a quarterly review.",
+  },
+  {
+    question: "Can SENTIO deploy on our existing ServiceNow or OutSystems investment?",
+    answer:
+      "Yes. SENTIO supports three deployment models — ServiceNow-native, OutSystems-native, and full-stack (React, Node.js, PostgreSQL, Docker/Kubernetes) — so it can run on the platform you've already standardized on.",
+  },
+  {
+    question: "Does SENTIO replace human judgment in risk decisions?",
+    answer:
+      "No. SENTIO is human-gated by design — signal intelligence surfaces issues, but a Risk Manager, Safety Officer, Compliance Officer, or Incident Investigator makes the actual decision at each gate.",
+  },
+]
+
 const pricingTiers = [
   { name: "SENTIO BUILD", price: "₹8–12L/yr", per: "per entity", features: ["Full React authoring layer", "Unlimited Bowtie diagrams", "All 6 workflow stages + 4 roles", "Export XLS + PDF", "Version control + audit log", "No integration required — works Day 1"], featured: false },
   { name: "SENTIO WATCH", price: "₹18–28L/yr", per: "per entity", features: ["Everything in Build", "Sentio Agent — continuous watch", "Signal adapter (Day 1 sources)", "Threshold engine + barrier health", "3 human-in-the-loop gates", "Pre-alert delivery <60 min"], featured: true },
@@ -167,15 +316,28 @@ export default function SentioPage() {
           <div className="grid lg:grid-cols-2 gap-12 items-start">
             <div>
               <Badge className="mb-4 bg-red-500/10 border-red-400/30 text-red-300">Living Bowtie Platform</Badge>
-              <h1 className="font-display font-black text-gold animate-fade-up" style={{ fontSize: "clamp(2.2rem, 5vw, 3.6rem)", lineHeight: 1.1 }}>
-                SENTIO
+              <h1 className="font-display font-black text-white animate-fade-up">
+                <span className="block text-gold" style={{ fontSize: "clamp(2.2rem, 5vw, 3.6rem)", lineHeight: 1.1 }}>
+                  SENTIO
+                </span>
+                <span className="sr-only"> — </span>
+                <span
+                  className="mt-3 block font-bold text-ice"
+                  style={{ fontSize: "clamp(1.2rem, 2.2vw, 1.6rem)", lineHeight: 1.3 }}
+                >
+                  Bowtie Risk Analysis Software, Built as a Living Bowtie Platform
+                </span>
               </h1>
-              <p className="text-base text-ice/50 italic mt-1 mb-3">The Living Bowtie Platform</p>
-              <div className="inline-flex items-center gap-2 rounded-md bg-red-500/10 border border-red-400/20 px-3 py-1.5 text-xs font-medium text-red-300">
+              <div className="mt-4 inline-flex items-center gap-2 rounded-md bg-red-500/10 border border-red-400/20 px-3 py-1.5 text-xs font-medium text-red-300">
                 🤖 ServiceNow Now Assist · React Bowtie Builder · Node.js + PostgreSQL · Docker/K8s
               </div>
-              <p className="mt-5 max-w-[520px] text-base leading-relaxed text-ice/80 animate-fade-up-delay-1">
-                Turns static Bowtie risk frameworks into continuously watched, human-gated operating instruments. Three layers — Author, Watch, Review. Three deployment models — ServiceNow, OutSystems, Full-Stack.
+              <p className="mt-5 max-w-[540px] text-base leading-relaxed text-ice/80 animate-fade-up-delay-1">
+                SENTIO is bowtie risk analysis software built to close the gap between what&apos;s on paper and what&apos;s
+                actually happening on site. Traditional bowtie diagrams are built once in a workshop, stored as PDFs, and
+                reviewed annually — they describe the world as it was, not as it is right now. SENTIO turns that static
+                diagram into a living bowtie platform: a continuously watched, human-gated operating instrument built on
+                three layers — Author, Watch, and Review — deployable natively on ServiceNow, OutSystems, or as a
+                full-stack React, Node.js, and PostgreSQL application.
               </p>
               <div className="mt-8 flex flex-wrap gap-3 animate-fade-up-delay-2">
                 <Button asChild size="lg"><Link href="/contact">Book 30-Min Demo <ArrowRight className="ml-2 h-4 w-4" /></Link></Button>
@@ -211,6 +373,18 @@ export default function SentioPage() {
         </div>
         <div className="absolute inset-x-0 bottom-0 h-[3px] bg-gold" />
       </section>
+
+      {/* Overview */}
+      <ContentSections
+        label="Overview"
+        intro={
+          <p>
+            Signal-to-alert time is under 60 minutes, every barrier status change passes through a human gate, and the
+            platform supports three deployment models depending on the enterprise&apos;s existing stack.
+          </p>
+        }
+        sections={overview}
+      />
 
       {/* Tabs */}
       <Tabs defaultValue="problem" className="w-full">
@@ -445,6 +619,34 @@ export default function SentioPage() {
           </SectionWrapper>
         </TabsContent>
       </Tabs>
+
+      <FaqSection faqs={faqs} />
+
+      <PageCta
+        title="See the Barrier Health Score Run Live"
+        text="Book a 30-minute demo on sample signal data, then scope a 6-week pilot of the Author and Watch layers against a real site."
+        primary={{ label: "Book a 30-Min Demo", href: "/contact" }}
+        secondary={{ label: "Scope a 6-Week Pilot", href: "/contact" }}
+        related={[
+          {
+            href: "/products/safeops360",
+            title: "SafeOps360",
+            description: "Field audits, permits and near-miss reports — a Day 1 signal source for SENTIO.",
+          },
+          {
+            href: "/services/servicenow",
+            title: "ServiceNow & Agentic AI",
+            description: "Run SENTIO natively on ServiceNow alongside your ITSM and GRC workflows.",
+          },
+          {
+            href: "/services/outsystems",
+            title: "OutSystems Practice",
+            description: "Deploy SENTIO natively on OutSystems ODC with our low-code team.",
+          },
+        ]}
+      />
+
+      <JsonLd data={breadcrumbJsonLd([{ name: "Products", path: "/products" }, { name: "SENTIO", path: PATH }])} />
     </>
   )
 }

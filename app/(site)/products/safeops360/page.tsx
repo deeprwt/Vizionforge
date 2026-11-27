@@ -1,5 +1,3 @@
-"use client"
-
 import Link from "next/link"
 import {
   ArrowRight,
@@ -34,6 +32,20 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardHeader, CardContent, CardTitle, CardDescription } from "@/components/ui/card"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
+import ContentSections, { type ContentSection } from "@/components/seo/content-sections"
+import FaqSection from "@/components/seo/faq-section"
+import PageCta from "@/components/seo/page-cta"
+import JsonLd from "@/components/seo/json-ld"
+import { breadcrumbJsonLd, pageMetadata, type Faq } from "@/lib/seo"
+
+const PATH = "/products/safeops360"
+
+export const metadata = pageMetadata({
+  title: "SafeOps360 — QHSE & Industrial Safety Software for India",
+  description:
+    "SafeOps360 is QHSE software for Indian manufacturing: incidents, permits, LOTO, HIRA, audits, BRSR and enterprise risk on one iGRC-led safety platform.",
+  path: PATH,
+})
 
 /* ------------------------------------------------------------------ */
 /*  Data                                                               */
@@ -123,10 +135,10 @@ const aiCapabilities = [
 ]
 
 const archLayers = [
-  { title: "Presentation", desc: "React Web App · PWA · Tablet Kiosk Mode · Responsive UI · Offline capability", color: "border-l-teal-500" },
-  { title: "Application", desc: "OutSystems ODC · REST APIs · Visual Workflows · Business Logic Engine · BPT", color: "border-l-gold" },
+  { title: "Presentation", desc: "React Web App · PWA · Tablet Kiosk Mode · Responsive UI · Offline capability · Azure Static Web Apps + Front Door / WAF", color: "border-l-teal-500" },
+  { title: "Application", desc: "REST APIs on Azure Container Apps or App Service · Visual Workflows · Business Logic Engine", color: "border-l-gold" },
   { title: "AI & Analytics", desc: "Azure ML · Azure OpenAI · Custom Vision · Anomaly Detection · Synapse Analytics", color: "border-l-purple-500" },
-  { title: "Data & Security", desc: "Azure SQL · Blob Storage · Azure AD / SSO / LDAP · API Gateway · TLS 1.3 / AES-256", color: "border-l-blue-500" },
+  { title: "Data & Security", desc: "Zone-redundant Azure Database for PostgreSQL · Azure Blob Storage · Entra ID SSO + Entra External ID (contractors & visitors) · LDAP · API Gateway · TLS 1.3 / AES-256", color: "border-l-blue-500" },
 ]
 
 const nfrSpecs = [
@@ -140,9 +152,9 @@ const nfrSpecs = [
 ]
 
 const engagementModels = [
-  { label: "SaaS", value: "Per-user/month", desc: "VizionForge cloud · 5–50 projects" },
+  { label: "SaaS", value: "Subscription", desc: "VizionForge cloud · 5–50 projects" },
   { label: "Dedicated", value: "Isolated Azure tenant", desc: "Custom branding · 50–200+ projects" },
-  { label: "On-Premise", value: "Client infrastructure", desc: "License-based · Air-gapped environments" },
+  { label: "On-Premise", value: "Client infrastructure", desc: "Perpetual site-band license · Air-gapped environments" },
   { label: "Go-Live", value: "4–6 weeks", desc: "Discovery → Deploy → Train → Go-Live" },
 ]
 
@@ -152,6 +164,115 @@ const deployTimeline = [
   { week: "Week 5", desc: "Admin training · Auditor workshops · Auditee onboarding · Parallel run" },
   { week: "Week 6", desc: "Production launch · Data migration · 24/7 hypercare 2 weeks" },
   { week: "Week 7–12", desc: "AI model training · Dashboard customization · Advanced analytics" },
+]
+
+const overview: ContentSection[] = [
+  {
+    heading: "Built Around the Full Safety and Compliance Lifecycle",
+    blocks: [
+      {
+        type: "p",
+        text: "As EHS compliance software for manufacturing, SafeOps360 covers the operational and governance layers a manufacturing or infrastructure site needs, in one connected platform rather than a set of disconnected point tools:",
+      },
+      {
+        type: "list",
+        items: [
+          {
+            term: "Field operations",
+            text: "Observation, Near Miss, and Incident reporting — built on the same incident management engine used by oil and gas and heavy industrial operators — Permit to Work (PTW); Lockout-Tagout (LOTO); Hazard Identification and Risk Assessment (HIRA) — mobile-first capture with QR and voice input",
+          },
+          {
+            term: "Compliance and audit",
+            text: "CAMS (Compliance Audit Management System) for formal scheduled audits with lead-auditor and independence controls, statutory registers, and BRSR (Business Responsibility and Sustainability Reporting) mapping across all nine SEBI principles",
+          },
+          {
+            term: "Risk and governance",
+            text: "enterprise risk register, KRI tracking, business continuity/impact analysis, internal controls, and vendor risk",
+          },
+          {
+            term: "Training and competency",
+            text: "rule-based trigger and assignment engine with a vendor-agnostic content layer and skill matrix",
+          },
+          {
+            term: "Safety culture",
+            text: "behavior-based safety indexing, leadership walks, perception surveys, and culture maturity tracking",
+          },
+          {
+            term: "Fire & Life Safety and Chemical/Hazmat registers",
+            text: "asset-level registers with configurable inspection checklists",
+          },
+          {
+            term: "Executive visibility",
+            text: "a cross-module Daily Brief and Signal Engine that functions as a safety intelligence platform for industrial plants, correlating data across incidents, permits, audits, and training into a single prioritized view — rather than requiring leadership to check each module separately",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    heading: "Why iGRC-Led Matters",
+    blocks: [
+      {
+        type: "p",
+        text: "Most EHS platforms in the Indian market are built around one strength — incident tracking, or audit management, or risk registers — with the others added on later. SafeOps360 is built with governance and risk as first-class citizens alongside field EHS operations, which is what lets a single audit finding, incident, or risk item flow into the same reporting and correlation layer instead of living in a separate silo. This correlation layer is also what makes SafeOps360 operate as a safety intelligence platform for industrial plants rather than a standalone incident log.",
+      },
+    ],
+  },
+  {
+    heading: "Deployment Model",
+    blocks: [
+      {
+        type: "p",
+        text: "SafeOps360 is built cloud-native on Microsoft Azure — Static Web Apps and Front Door/WAF for the frontend, Container Apps or App Service for the API, zone-redundant Azure Database for PostgreSQL, and Azure Blob for document storage — with Azure Active Directory (Entra ID) handling employee single sign-on and Entra External ID covering contractor and visitor access. The platform supports both on-premise and cloud deployment depending on a client's infrastructure requirements, and licensing runs on a perpetual site-band or subscription model — the kind of deployment flexibility QHSE software India operators typically require given varied IT environments across sites.",
+      },
+    ],
+  },
+  {
+    heading: "Built for Multi-Site Manufacturing and Infrastructure Operators",
+    blocks: [
+      {
+        type: "p",
+        text: "SafeOps360 is designed for organizations running compliance and safety programs across multiple facilities rather than a single site — the kind of network-wide visibility that becomes difficult to maintain in spreadsheet-based or single-module EHS tools once an operator crosses a handful of locations. As industrial safety management software built specifically for multi-site operations, SafeOps360 keeps every facility on the same data layer rather than reconciling separate spreadsheets per site.",
+      },
+    ],
+  },
+]
+
+const faqs: Faq[] = [
+  {
+    question: "Is SafeOps360 an EHS tool, a GRC tool, or both?",
+    answer:
+      "Both, on one platform — it's built iGRC-led, functioning as industrial safety management software where governance, risk, and compliance functions sit alongside day-to-day EHS operations like incident reporting, permits, and audits, rather than being separate systems.",
+  },
+  {
+    question: "Does SafeOps360 support multi-site manufacturing operations?",
+    answer:
+      "Yes — it's built for organizations running safety and compliance programs across multiple facilities on a single connected platform.",
+  },
+  {
+    question: "Can SafeOps360 be deployed on-premise?",
+    answer:
+      "Yes — SafeOps360 supports both on-premise and cloud deployment, built on a standardized Microsoft Azure architecture for the cloud option.",
+  },
+  {
+    question: "What does SafeOps360 cover beyond incident reporting?",
+    answer:
+      "Permit to Work, Lockout-Tagout, hazard identification, formal compliance audits (CAMS), statutory registers, BRSR reporting, enterprise risk management, training and competency, safety culture measurement, and Fire & Life Safety and hazardous-material registers — all on one data layer.",
+  },
+  {
+    question: "Does SafeOps360 work for oil and gas operators, or only manufacturing?",
+    answer:
+      "While SafeOps360 is purpose-built as EHS compliance software for manufacturing, its incident, permit, and HIRA modules follow the same structure used as incident management software oil and gas and other heavy-process industries rely on, making it applicable to any high-hazard, multi-site operation.",
+  },
+  {
+    question: "Is SafeOps360 designed specifically for the Indian regulatory environment?",
+    answer:
+      "Yes — as QHSE software India operators are increasingly adopting, SafeOps360 is built around Indian statutory registers, BRSR mapping to SEBI's nine principles, and India-specific compliance workflows from the ground up.",
+  },
+  {
+    question: "Is SafeOps360 live in production anywhere?",
+    answer: "Yes — SafeOps360 is deployed at Tata Realty and Infrastructure Limited (TRIL).",
+  },
 ]
 
 const impactStats = [
@@ -175,14 +296,28 @@ export default function SafeOps360Page() {
           <div className="grid lg:grid-cols-2 gap-12 items-start">
             <div>
               <Badge className="mb-4 bg-teal-500/10 border-teal-400/30 text-teal-300">Production-Proven · Tata Realty</Badge>
-              <h1 className="font-display font-black text-white animate-fade-up" style={{ fontSize: "clamp(2.2rem, 5vw, 3.6rem)", lineHeight: 1.1 }}>
-                Safe<em className="text-teal-400 italic">Ops</em>360
+              <h1 className="font-display font-black text-white animate-fade-up">
+                <span className="block" style={{ fontSize: "clamp(2.2rem, 5vw, 3.6rem)", lineHeight: 1.1 }}>
+                  Safe<em className="text-teal-400 italic">Ops</em>360
+                </span>
+                <span className="sr-only"> — </span>
+                <span
+                  className="mt-3 block font-bold text-ice"
+                  style={{ fontSize: "clamp(1.2rem, 2.2vw, 1.6rem)", lineHeight: 1.3 }}
+                >
+                  Industrial Safety and Compliance, Built for How Indian Manufacturing Actually Runs
+                </span>
               </h1>
-              <div className="mt-3 inline-flex items-center gap-2 rounded-md bg-teal-500/10 border border-teal-400/20 px-3 py-1.5 text-xs font-medium text-teal-300">
-                ☁️ React PWA + OutSystems ODC + Azure ML + Azure SQL + Synapse Analytics
+              <div className="mt-4 inline-flex items-center gap-2 rounded-md bg-teal-500/10 border border-teal-400/20 px-3 py-1.5 text-xs font-medium text-teal-300">
+                ☁️ Cloud-native on Microsoft Azure · Azure Database for PostgreSQL · Entra ID · Cloud or On-Premise
               </div>
-              <p className="mt-5 max-w-[520px] text-base leading-relaxed text-ice/80 animate-fade-up-delay-1">
-                Enterprise QHSE platform — Quality Audit, EHS (ISO 45001), MIS Dashboard, and AI-Powered Safety Intelligence. Deployed across 25+ construction and infrastructure projects.
+              <p className="mt-5 max-w-[540px] text-base leading-relaxed text-ice/80 animate-fade-up-delay-1">
+                SafeOps360 is QHSE software India manufacturing and infrastructure operators use as an Industrial
+                Integrated Management System (IMS) and integrated-GRC platform purpose-built for Indian mid-market
+                manufacturing. Where most global EHS platforms are compliance-first, SafeOps360 is built iGRC-first —
+                functioning as industrial safety management software with governance, risk, and compliance depth
+                combined into day-to-day EHS operations, rather than a compliance checklist bolted onto a generic risk
+                tool.
               </p>
               <div className="mt-8 flex flex-wrap gap-3 animate-fade-up-delay-2">
                 <Button asChild size="lg"><Link href="/contact">Schedule Demo <ArrowRight className="ml-2 h-4 w-4" /></Link></Button>
@@ -211,13 +346,25 @@ export default function SafeOps360Page() {
                 ))}
               </div>
               <div className="mt-3 rounded-md bg-white/80 border border-navy/10 p-2.5 text-center text-[0.6rem] text-navy/50">
-                <span className="font-bold text-navy/70">Stack:</span> React PWA · OutSystems ODC · Azure ML · Azure OpenAI · Custom Vision · YOLO · Azure SQL · Synapse
+                <span className="font-bold text-navy/70">Stack:</span> React PWA · Azure Static Web Apps · Container Apps · PostgreSQL · Azure ML · Azure OpenAI · Custom Vision · YOLO · Synapse
               </div>
             </div>
           </div>
         </div>
         <div className="absolute inset-x-0 bottom-0 h-[3px] bg-gold" />
       </section>
+
+      {/* Overview */}
+      <ContentSections
+        label="Overview"
+        intro={
+          <p>
+            Deployed for Tata Realty and Infrastructure Limited (TRIL), which also runs{" "}
+            <Link href="/products/expense-genie">ExpenseGenie</Link> for AI expense management.
+          </p>
+        }
+        sections={overview}
+      />
 
       {/* Tabs */}
       <Tabs defaultValue="quality" className="w-full">
@@ -422,7 +569,7 @@ export default function SafeOps360Page() {
             </div>
 
             <div className="mt-8 rounded-sm bg-gold/5 border border-gold/20 p-5 text-xs text-navy/70 leading-relaxed">
-              <span className="font-bold text-navy">Unified Data Lake:</span> All 4 modules feed into Azure SQL + Synapse Analytics — single source of truth for enterprise QHSE intelligence. AI models trained on real audit data from 397+ audits across 25+ projects.
+              <span className="font-bold text-navy">Unified Data Lake:</span> All 4 modules feed into Azure Database for PostgreSQL + Synapse Analytics — single source of truth for enterprise QHSE intelligence. AI models trained on real audit data from 397+ audits across 25+ projects.
             </div>
           </SectionWrapper>
         </TabsContent>
@@ -509,13 +656,41 @@ export default function SafeOps360Page() {
             <div className="rounded-lg bg-navy p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
                 <h3 className="text-base font-bold text-white mb-1">See SafeOps360 Live</h3>
-                <p className="text-xs text-ice/40">397+ audits tracked at Tata Realty. React + OutSystems ODC + Azure ML.</p>
+                <p className="text-xs text-ice/40">397+ audits tracked at Tata Realty. Cloud-native on Microsoft Azure.</p>
               </div>
               <Button asChild size="sm"><Link href="/contact">Schedule Demo <ArrowRight className="ml-2 h-3.5 w-3.5" /></Link></Button>
             </div>
           </SectionWrapper>
         </TabsContent>
       </Tabs>
+
+      <FaqSection faqs={faqs} />
+
+      <PageCta
+        title="See SafeOps360 Across Your Sites"
+        text="Book a demo to walk through incidents, permits, audits, BRSR reporting and enterprise risk on one connected platform."
+        primary={{ label: "Schedule a Demo", href: "/contact" }}
+        secondary={{ label: "Request a Brochure", href: "/contact" }}
+        related={[
+          {
+            href: "/products/expense-genie",
+            title: "ExpenseGenie",
+            description: "AI expense management for SAP — also deployed at Tata Realty (TRIL).",
+          },
+          {
+            href: "/products/sentio",
+            title: "SENTIO",
+            description: "Living bowtie risk analysis and barrier management for process safety.",
+          },
+          {
+            href: "/products",
+            title: "All Products",
+            description: "Enterprise products for finance, safety, risk and dealer operations.",
+          },
+        ]}
+      />
+
+      <JsonLd data={breadcrumbJsonLd([{ name: "Products", path: "/products" }, { name: "SafeOps360", path: PATH }])} />
     </>
   )
 }

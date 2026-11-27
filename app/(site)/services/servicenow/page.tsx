@@ -1,5 +1,3 @@
-"use client"
-
 import Link from "next/link"
 import {
   ArrowRight,
@@ -27,10 +25,167 @@ import {
   CardDescription,
 } from "@/components/ui/card"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
+import ContentSections, { type ContentSection } from "@/components/seo/content-sections"
+import FaqSection from "@/components/seo/faq-section"
+import PageCta from "@/components/seo/page-cta"
+import JsonLd from "@/components/seo/json-ld"
+import { breadcrumbJsonLd, pageMetadata, type Faq } from "@/lib/seo"
+
+const PATH = "/services/servicenow"
+
+export const metadata = pageMetadata({
+  title: "ServiceNow Implementation Partner India & Agentic AI",
+  description:
+    "ServiceNow implementation partner in India for ITSM, HRSD, Integration Hub and Now Assist agentic AI — 70% MTTR reduction, 90% of P3/P4 tickets auto-resolved.",
+  path: PATH,
+})
 
 /* ------------------------------------------------------------------ */
 /*  Data                                                               */
 /* ------------------------------------------------------------------ */
+
+const overview: ContentSection[] = [
+  {
+    heading: "ITSM Implementation & Optimization",
+    blocks: [
+      {
+        type: "p",
+        text: "As a ServiceNow ITSM consulting company, we implement Incident, Problem, Change, and Request management on ServiceNow, aligned to ITIL best practice from day one. This includes CMDB design and data quality governance, SLA policy configuration, assignment rule tuning, and Performance Analytics dashboards that give IT leadership real visibility into ticket volume, breach risk, and team load — rather than a dashboard nobody trusts because the underlying CMDB is out of date.",
+      },
+      {
+        type: "p",
+        text: "Because most ServiceNow ITSM consulting company engagements fail on data quality rather than configuration, we treat CMDB accuracy as a first-class deliverable, not an afterthought — discovery, reconciliation rules, and ongoing governance are scoped into every ITSM implementation.",
+      },
+    ],
+  },
+  {
+    heading: "Agentic AI & Self-Healing IT",
+    blocks: [
+      {
+        type: "p",
+        text: "We deploy ServiceNow Now Assist agentic AI to move IT operations from reactive ticket-handling to autonomous resolution. Events from ITOM flow through Now Assist classification, CMDB-driven root cause analysis, an auto-runbook execution step, and a verification stage — all without a human touching the ticket for routine P3/P4 issues. Where human judgment is still required, P1/P2 incidents are routed to engineers with AI-generated context already attached: probable root cause, similar past incidents, and a suggested remediation path.",
+      },
+      {
+        type: "p",
+        text: "This is where ServiceNow Now Assist agentic AI earns its keep: not as a chatbot layered on top of ITSM, but as an operational layer that closes 90% of low-severity tickets before a person ever sees them, while keeping humans firmly in control of anything with real business impact.",
+      },
+    ],
+  },
+  {
+    heading: "HRSD & Employee Service Hub",
+    blocks: [
+      {
+        type: "p",
+        text: "As a ServiceNow HRSD implementation partner, we build unified employee service portals that span IT, HR, Facilities, and Finance in a single experience — so an employee doesn't need to know which department owns a request, only what they need. An NLU-powered Virtual Agent handles high-volume, low-complexity queries directly: leave balances, payslip requests, password and access resets, and policy questions, freeing HR and IT teams to focus on cases that actually need a person.",
+      },
+      {
+        type: "p",
+        text: "GenAI-powered Now Assist capabilities extend this further with automatic case summarization and intelligent auto-triage, so cases that do need human review arrive pre-summarized with the relevant history attached. For organizations evaluating a ServiceNow HRSD implementation partner, this combination of self-service and AI-assisted triage is typically what separates a portal employees actually use from one that quietly gets abandoned within a quarter.",
+      },
+    ],
+  },
+  {
+    heading: "Integration Hub & Flow Designer",
+    blocks: [
+      {
+        type: "p",
+        text: "Our ServiceNow Integration Hub development practice connects ServiceNow to the systems enterprises already run — pre-built spokes for SAP, Azure AD, Slack and Microsoft Teams, Jira, and Datadog, plus custom REST/SOAP integrations built through a MID Server where no spoke exists. Flow Designer is used to orchestrate the automated processes and cross-system workflows that sit on top of these integrations, so a single trigger — a new hire in HR, an alert in Datadog, a ticket in Jira — can kick off a coordinated, multi-system response instead of a chain of manual handoffs.",
+      },
+      {
+        type: "p",
+        text: "Because ServiceNow Integration Hub development work touches production systems across IT, HR, and vendor platforms, we scope integration testing and rollback plans as part of the engagement, not as a post-go-live fix.",
+      },
+    ],
+  },
+  {
+    heading: "Governance, Security & Compliance",
+    blocks: [
+      {
+        type: "p",
+        text: "Every ServiceNow implementation follows role-based access control aligned to least-privilege principles, with domain separation configured for organizations running multiple business units or subsidiaries on a shared instance. Data classification, encryption, and audit logging are configured to match the compliance posture the client already operates under — whether that's SOC 2, ISO 27001, or sector-specific requirements common among BFSI and healthcare clients in India.",
+      },
+      {
+        type: "p",
+        text: "For agentic AI deployments specifically, we configure guardrails around what Now Assist agents are permitted to act on autonomously versus what must be escalated to a human — a governance layer that matters as much as the automation itself once ServiceNow Now Assist agentic AI is making real operational decisions.",
+      },
+    ],
+  },
+  {
+    heading: "Engagement Model: From Assessment to Go-Live",
+    blocks: [
+      {
+        type: "steps",
+        items: [
+          {
+            term: "Discovery & assessment",
+            text: "Current-state ITSM/ITOM maturity review, CMDB health check, and integration landscape mapping.",
+          },
+          {
+            term: "Solution design",
+            text: "Process design, workflow architecture, and agentic AI use-case prioritization based on ticket volume and complexity.",
+          },
+          {
+            term: "Build & configure",
+            text: "ITSM/HRSD configuration, Integration Hub spokes, Flow Designer workflows, and Now Assist agent setup.",
+          },
+          {
+            term: "Testing & UAT",
+            text: "Integration testing, agentic AI accuracy validation, and rollback planning before go-live.",
+          },
+          {
+            term: "Go-live & hypercare",
+            text: "Phased rollout with hypercare support, followed by a continuous improvement cadence.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    heading: "Results Enterprises See",
+    blocks: [
+      {
+        type: "stats",
+        items: [
+          { value: "70%", label: "Reduction in Mean Time to Resolution (MTTR) across IT incidents" },
+          { value: "90%", label: "Of P3/P4 tickets auto-resolved by agentic AI without human intervention" },
+          { value: "$2M+", label: "Saved per year through reduced manual effort and faster resolution cycles" },
+        ],
+      },
+      {
+        type: "callout",
+        text: "Unified employee experience across IT, HR, Facilities, and Finance through a single HRSD portal.",
+      },
+    ],
+  },
+]
+
+const faqs: Faq[] = [
+  {
+    question: "What does a ServiceNow implementation partner India enterprises trust actually deliver?",
+    answer:
+      "Beyond configuring modules, a strong ServiceNow implementation partner India enterprises rely on owns CMDB data quality, integration architecture, and agentic AI governance — not just the initial build, but the operating model that keeps the platform reliable after go-live.",
+  },
+  {
+    question: "How is a ServiceNow ITSM consulting company different from a generalist IT consultancy?",
+    answer:
+      "A dedicated ServiceNow ITSM consulting company brings certified architects who understand ITIL alignment, CMDB governance, and Performance Analytics specifically within the ServiceNow platform, rather than applying generic ITSM theory to a tool they configure infrequently.",
+  },
+  {
+    question: "What is ServiceNow Now Assist agentic AI, and how is it different from a chatbot?",
+    answer:
+      "ServiceNow Now Assist agentic AI takes autonomous action — classifying, investigating root cause, and executing runbooks — rather than just answering questions. It closes tickets end to end for routine issues, escalating only what genuinely needs a human.",
+  },
+  {
+    question: "Can ServiceNow Integration Hub development connect to our existing SAP and HR systems?",
+    answer:
+      "Yes. ServiceNow Integration Hub development covers pre-built spokes for SAP, Azure AD, and common collaboration and DevOps tools, plus custom REST/SOAP integrations for anything without an existing spoke.",
+  },
+  {
+    question: "Do you offer HRSD implementation specifically, or only as part of a broader ITSM engagement?",
+    answer:
+      "We work as a standalone ServiceNow HRSD implementation partner as well as part of combined ITSM/HRSD engagements, depending on where an organization is in its ServiceNow journey.",
+  },
+]
 
 const heroMetrics = [
   { v: "70%", l: "MTTR ↓" },
@@ -148,6 +303,7 @@ const products = [
   {
     stack: "SERVICENOW · REACT · NODE.JS",
     name: "Sentio — The Living Bowtie Platform",
+    href: "/products/sentio",
     desc: "Three layers: Author (React, 6-stage workflow, 4 roles) → Watch (Sentio Agent, barrier health, threshold engine, <60min alerts) → Review (GRC, BRSR audit trails). 3 human-in-the-loop gates. 3 deployment models (ServiceNow, OutSystems, Full-Stack).",
     specs: [
       { l: "Alerts", v: "<60 minutes" },
@@ -241,18 +397,26 @@ export default function ServiceNowPage() {
               <Badge className="mb-4 bg-[#81b535]/10 border-[#81b535]/30 text-[#a8d473]">
                 ServiceNow Practice
               </Badge>
-              <h1
-                className="font-display font-black text-white animate-fade-up"
-                style={{ fontSize: "clamp(2.2rem, 5vw, 3.6rem)", lineHeight: 1.1 }}
-              >
-                ServiceNow &{" "}
-                <em className="text-[#a8d473] italic">Agentic AI</em>
+              <h1 className="font-display font-black text-white animate-fade-up">
+                <span className="block" style={{ fontSize: "clamp(2.2rem, 5vw, 3.6rem)", lineHeight: 1.1 }}>
+                  ServiceNow &{" "}
+                  <em className="text-[#a8d473] italic">Agentic AI</em>
+                </span>
+                <span className="sr-only"> — </span>
+                <span
+                  className="mt-3 block font-bold text-ice"
+                  style={{ fontSize: "clamp(1.2rem, 2.2vw, 1.6rem)", lineHeight: 1.3 }}
+                >
+                  ServiceNow Implementation Partner for Enterprises in India
+                </span>
               </h1>
               <p className="mt-5 max-w-[560px] text-base leading-relaxed text-ice/80 animate-fade-up-delay-1">
-                We implement, customize and extend ServiceNow — from ITSM/HRSD
-                to autonomous AI agents that resolve 90% of P3/P4 incidents
-                without human intervention. Full stack: ITSM, ITOM, HRSD, CSM,
-                Portal, Now Assist, Agentic AI.
+                VizionForge is a ServiceNow implementation partner India enterprises rely on for complex, large-scale
+                delivery — from core ITSM builds to agentic AI that resolves incidents without a human in the loop. We
+                implement, customize, and extend ServiceNow across ITSM, ITOM, HRSD, CSM, Portal, Now Assist, and
+                Agentic AI, with every engagement led by certified architects and measured against outcomes finance can
+                verify: 70% MTTR reduction, 90% of P3/P4 tickets auto-resolved, and $2M+ saved per year for enterprise
+                clients.
               </p>
               <div className="mt-8 flex flex-wrap gap-3 animate-fade-up-delay-2">
                 <Button asChild size="lg">
@@ -305,6 +469,11 @@ export default function ServiceNowPage() {
         </div>
         <div className="absolute inset-x-0 bottom-0 h-[3px] bg-gold" />
       </section>
+
+      {/* ============================================================ */}
+      {/*  Overview                                                     */}
+      {/* ============================================================ */}
+      <ContentSections label="Overview" sections={overview} />
 
       {/* ============================================================ */}
       {/*  Tabs                                                         */}
@@ -459,7 +628,11 @@ export default function ServiceNowPage() {
                   <p className="text-[0.65rem] font-bold tracking-[0.15em] uppercase text-[#5a7c20] mb-2">
                     {p.stack}
                   </p>
-                  <CardTitle className="text-lg mb-2">{p.name}</CardTitle>
+                  <CardTitle className="text-lg mb-2">
+                    <Link href={p.href} className="transition-colors hover:text-[#5a7c20]">
+                      {p.name}
+                    </Link>
+                  </CardTitle>
                   <CardDescription className="text-sm leading-relaxed mb-4">
                     {p.desc}
                   </CardDescription>
@@ -659,6 +832,34 @@ export default function ServiceNowPage() {
           </SectionWrapper>
         </TabsContent>
       </Tabs>
+
+      <FaqSection faqs={faqs} />
+
+      <PageCta
+        title="Plan Your ServiceNow Roadmap"
+        text="Start with discovery and assessment: ITSM/ITOM maturity, CMDB health, and the agentic AI use cases worth automating first."
+        primary={{ label: "Schedule Call", href: "/contact" }}
+        secondary={{ label: "View Case Studies", href: "/case-studies" }}
+        related={[
+          {
+            href: "/products/sentio",
+            title: "SENTIO",
+            description: "Living bowtie platform with a ServiceNow-native deployment on Now Experience.",
+          },
+          {
+            href: "/services/outsystems",
+            title: "OutSystems Practice",
+            description: "Enterprise applications built and delivered on the OutSystems low-code platform.",
+          },
+          {
+            href: "/services/microsoft-365",
+            title: "Microsoft 365 & Power Platform",
+            description: "Apps, automation and Microsoft 365 delivery for the enterprise.",
+          },
+        ]}
+      />
+
+      <JsonLd data={breadcrumbJsonLd([{ name: "Services", path: "/services" }, { name: "ServiceNow", path: PATH }])} />
     </>
   )
 }

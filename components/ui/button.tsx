@@ -18,7 +18,8 @@ const buttonVariants = cva(
       size: {
         sm: "h-9 px-5 text-xs",
         default: "h-11 px-7 text-sm",
-        lg: "h-13 px-9 text-base",
+        // Smaller padding/text on phones so long labels fit a 360px screen.
+        lg: "h-13 px-6 text-sm sm:px-9 sm:text-base",
       },
     },
     defaultVariants: {

@@ -1,5 +1,3 @@
-"use client"
-
 import Link from "next/link"
 import {
   ArrowRight,
@@ -32,6 +30,20 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardHeader, CardContent, CardTitle, CardDescription } from "@/components/ui/card"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
+import ContentSections, { type ContentSection } from "@/components/seo/content-sections"
+import FaqSection from "@/components/seo/faq-section"
+import PageCta from "@/components/seo/page-cta"
+import JsonLd from "@/components/seo/json-ld"
+import { breadcrumbJsonLd, pageMetadata, type Faq } from "@/lib/seo"
+
+const PATH = "/products/los-lms"
+
+export const metadata = pageMetadata({
+  title: "Integrated Loan Origination & Management System (LOS/LMS)",
+  description:
+    "Loan origination system software and loan management system for NBFC lenders — CKYC onboarding, maker-checker controls, sanctions and covenant monitoring.",
+  path: PATH,
+})
 
 /* ------------------------------------------------------------------ */
 /*  Data                                                               */
@@ -138,6 +150,140 @@ const deploymentPhases = [
   { label: "Phase 4 (Ongoing)", value: "Optimize", desc: "Analytics, integrations, feature expansion, SLA" },
 ]
 
+const overview: ContentSection[] = [
+  {
+    heading: "A Complete Borrower Journey in Six Stages",
+    blocks: [
+      {
+        type: "steps",
+        items: [
+          {
+            term: "Register & CKYC",
+            text: "OTP onboarding, CKYC fetch from CKYCR (CERSAI), PAN/Aadhaar verification, and returning-user login, with borrower details auto-populated across the application.",
+          },
+          {
+            term: "Lead → Basic Application",
+            text: "Captures project intent, loan category (Solar, Wind, Hybrid, Thermal, Transmission, Hydro, Non-Capex), and entity type, with borrower, project, and loan data auto-populated from the lead.",
+          },
+          {
+            term: "Preliminary Appraisal",
+            text: "Instant eligibility computation for Solar, Wind, and Hybrid private-borrower cases, with transaction fee calculation and real-time validation.",
+          },
+          {
+            term: "Parallel Review",
+            text: "Legal and project teams work simultaneously (title search, security docs, MOA drafting alongside technical appraisal, cost and viability checks, and environmental clearance), cutting review time from 25–30 days to 12–15 days.",
+          },
+          {
+            term: "Auto Sanction Letter",
+            text: "Borrower name, sanctioned amount, loan type, interest rate, tenure, and conditions are auto-populated, with digital-signature-ready PDF generation and committee resolution linkage.",
+          },
+          {
+            term: "Maker-Checker at Every Stage",
+            text: "Dual control between creator and approver, full timestamp trail, automated email alerts, client acceptance workflow, and RBI-audit readiness from day one.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    heading: "Loan Management System for NBFC Lending Operations",
+    blocks: [
+      {
+        type: "p",
+        text: "Once a loan is sanctioned, the same platform continues as a loan management system for NBFC and capital finance lenders — tracking disbursements, repayment schedules, interest accrual, and account servicing without switching systems. Because origination and management sit on one data model, there's no re-keying of borrower or loan data between LOS and LMS, and every downstream action traces back to the original sanction record.",
+      },
+      {
+        type: "p",
+        text: "For NBFCs managing infrastructure and project finance portfolios — solar, wind, hybrid, thermal, transmission, and hydro — this integrated loan origination and management system means servicing teams work from the same project and security data that origination and legal teams created, reducing reconciliation effort and keeping the full loan lifecycle auditable end to end.",
+      },
+    ],
+  },
+  {
+    heading: "Governance and Covenant Monitoring",
+    blocks: [
+      {
+        type: "p",
+        text: "Post-disbursement, the platform tracks financial and operational covenants against each sanctioned facility — flagging breaches, upcoming compliance deadlines, and required borrower submissions before they become overdue. Governance workflows apply the same maker-checker dual control used during origination, so covenant waivers, restructuring requests, and security modifications all carry the same audit trail and approval discipline as the original sanction.",
+      },
+      {
+        type: "p",
+        text: "This continuous monitoring layer is what distinguishes a genuine loan management system for NBFC operations from a basic disbursement tracker — covenant monitoring, security perfection tracking, and periodic review scheduling are built into the platform rather than managed on spreadsheets outside it.",
+      },
+    ],
+  },
+  {
+    heading: "CKYC and Regulatory Compliance",
+    blocks: [
+      {
+        type: "p",
+        text: "Every borrower onboarding runs through the CKYC Registry (CERSAI) using the 14-digit CKYC ID, with PAN and Aadhaar verification built into the registration flow — meeting RBI-mandated KYC requirements from the first borrower interaction. Combined with maker-checker controls, full timestamp logging, and 100% audit trail coverage across origination and management, the platform is built to withstand RBI inspection and internal audit without additional manual documentation effort.",
+      },
+    ],
+  },
+  {
+    heading: "Technology and Applicability",
+    blocks: [
+      {
+        type: "p",
+        text: "The platform is built on OutSystems ODC, giving it visual low-code development, built-in CI/CD, one-click deployment, and support for both cloud and on-premise hosting — with REST/SOAP APIs for integration into core banking, credit bureaus, and existing NBFC systems. As loan origination system software, it's purpose-built for capital finance lending across solar, wind, hybrid, thermal, transmission, hydro, and non-capex categories, but the same 6-stage origination pipeline and maker-checker governance model extends to other secured and project-finance lending lines.",
+      },
+    ],
+  },
+  {
+    heading: "Why Lenders Choose This Platform",
+    blocks: [
+      {
+        type: "list",
+        items: [
+          {
+            term: "Single system",
+            text: "origination and management run on one data model instead of two disconnected systems requiring manual handoff.",
+          },
+          {
+            term: "Faster turnaround",
+            text: "parallel legal and project review cuts appraisal time roughly in half, and overall TAT drops by up to 70%.",
+          },
+          {
+            term: "Audit-ready by design",
+            text: "maker-checker controls, full timestamp trails, and CKYC-verified onboarding meet RBI expectations without extra process overhead.",
+          },
+          {
+            term: "Paperless operations",
+            text: "90% of the origination-to-sanction journey runs without physical paperwork, from OTP-based onboarding to digitally signed sanction letters.",
+          },
+          {
+            term: "Purpose-built for project finance",
+            text: "loan categories, eligibility rules, and covenant tracking are modeled around infrastructure and capital finance lending, not adapted from generic retail loan software.",
+          },
+        ],
+      },
+    ],
+  },
+]
+
+const faqs: Faq[] = [
+  {
+    question: "Is this loan origination system software suitable for NBFCs specifically?",
+    answer:
+      "Yes. The platform functions as a loan management system for NBFC lenders in capital finance and infrastructure, with loan categories, eligibility rules, and covenant tracking modeled around solar, wind, hybrid, thermal, transmission, and hydro project finance.",
+  },
+  {
+    question: "Does it combine origination and post-disbursement management in one system?",
+    answer:
+      "Yes. As an integrated loan origination and management system, it covers the full lifecycle — from CKYC onboarding and origination through parallel review, sanction, disbursement, and covenant monitoring — on a single data model.",
+  },
+  {
+    question: "How does it handle KYC and regulatory compliance?",
+    answer:
+      "Onboarding runs through the CKYC Registry (CERSAI) with PAN/Aadhaar verification, and every stage of origination and management carries maker-checker dual control and a full timestamp audit trail, keeping the platform RBI-audit-ready from day one.",
+  },
+  {
+    question: "What technology is the platform built on?",
+    answer:
+      "It's built on OutSystems ODC, with REST/SOAP APIs, CKYC Registry integration, and Azure Cloud hosting, supporting both cloud and on-premise deployment with built-in CI/CD.",
+  },
+]
+
 /* ------------------------------------------------------------------ */
 /*  Page                                                               */
 /* ------------------------------------------------------------------ */
@@ -152,14 +298,28 @@ export default function LosLmsPage() {
           <div className="grid lg:grid-cols-2 gap-12 items-start">
             <div>
               <Badge className="mb-4 bg-gold/10 border-gold/30 text-gold-light">Built on OutSystems ODC</Badge>
-              <h1 className="font-display font-black text-white animate-fade-up" style={{ fontSize: "clamp(2rem, 5vw, 3.2rem)", lineHeight: 1.1 }}>
-                Integrated Loan <em className="text-gold italic">Origination</em> & <em className="text-teal-400 italic">Management</em>
+              <h1 className="font-display font-black text-white animate-fade-up">
+                <span className="block" style={{ fontSize: "clamp(2rem, 5vw, 3.2rem)", lineHeight: 1.1 }}>
+                  Integrated Loan <em className="text-gold italic">Origination</em> &{" "}
+                  <em className="text-teal-400 italic">Management</em> System
+                </span>
+                <span className="sr-only"> — </span>
+                <span
+                  className="mt-3 block font-bold text-ice"
+                  style={{ fontSize: "clamp(1.1rem, 2vw, 1.45rem)", lineHeight: 1.3 }}
+                >
+                  Loan Origination System Software &amp; Loan Management System for NBFC Lending
+                </span>
               </h1>
               <div className="mt-3 inline-flex items-center gap-2 rounded-md bg-gold/10 border border-gold/20 px-3 py-1.5 text-xs font-medium text-gold-light">
                 ⚡ OutSystems ODC · REST/SOAP APIs · CKYC Registry · Azure Cloud · CI/CD
               </div>
-              <p className="mt-5 max-w-[520px] text-base leading-relaxed text-ice/80 animate-fade-up-delay-1">
-                End-to-end digital lending platform for capital finance. LOS + LMS in one system — from CKYC onboarding through origination, parallel review, sanctions, securities and covenant monitoring. India-ready architecture.
+              <p className="mt-5 max-w-[540px] text-base leading-relaxed text-ice/80 animate-fade-up-delay-1">
+                This is an integrated loan origination and management system built for capital finance and
+                infrastructure lending — LOS and LMS in a single platform, covering everything from CKYC onboarding
+                through origination, parallel review, sanctions, securities, and covenant monitoring. As loan
+                origination system software, it&apos;s designed around an India-ready architecture: CKYC Registry
+                integration, RBI-mandated audit trails, and maker-checker controls at every stage.
               </p>
               <div className="mt-8 flex flex-wrap gap-3 animate-fade-up-delay-2">
                 <Button asChild size="lg"><Link href="/contact">Schedule Live Demo <ArrowRight className="ml-2 h-4 w-4" /></Link></Button>
@@ -200,6 +360,19 @@ export default function LosLmsPage() {
         </div>
         <div className="absolute inset-x-0 bottom-0 h-[3px] bg-gold" />
       </section>
+
+      {/* Overview */}
+      <ContentSections
+        label="Overview"
+        intro={
+          <p>
+            Enterprises typically see a 70% reduction in turnaround time, 90% paperless processing, 100% audit trail
+            coverage, and 50% faster parallel review cycles after deployment. The platform is built on OutSystems ODC
+            by our <Link href="/services/outsystems">OutSystems practice</Link>.
+          </p>
+        }
+        sections={overview}
+      />
 
       {/* Tabs */}
       <Tabs defaultValue="los" className="w-full">
@@ -459,6 +632,39 @@ export default function LosLmsPage() {
           </SectionWrapper>
         </TabsContent>
       </Tabs>
+
+      <FaqSection faqs={faqs} />
+
+      <PageCta
+        title="See the Platform Run on Your Lending Workflow"
+        text="Schedule a live demo, or scope a 30-day proof of concept around your loan categories, approval structure and covenant terms."
+        primary={{ label: "Schedule Live Demo", href: "/contact" }}
+        secondary={{ label: "Start a 30-Day POC", href: "/contact" }}
+        related={[
+          {
+            href: "/products/loan-covenant",
+            title: "Loan Covenant Monitoring",
+            description: "Covenant compliance tracking for lending companies.",
+          },
+          {
+            href: "/services/outsystems",
+            title: "OutSystems Practice",
+            description: "The OutSystems ODC delivery team behind this platform.",
+          },
+          {
+            href: "/case-studies",
+            title: "Case Studies",
+            description: "Delivery outcomes across OutSystems, ServiceNow and Power Platform.",
+          },
+        ]}
+      />
+
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Products", path: "/products" },
+          { name: "Loan Origination & Management", path: PATH },
+        ])}
+      />
     </>
   )
 }

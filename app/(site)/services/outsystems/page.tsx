@@ -1,5 +1,3 @@
-"use client"
-
 import Link from "next/link"
 import {
   ArrowRight,
@@ -27,10 +25,140 @@ import {
   CardDescription,
 } from "@/components/ui/card"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
+import ContentSections, { type ContentSection } from "@/components/seo/content-sections"
+import FaqSection from "@/components/seo/faq-section"
+import PageCta from "@/components/seo/page-cta"
+import JsonLd from "@/components/seo/json-ld"
+import { breadcrumbJsonLd, pageMetadata, type Faq } from "@/lib/seo"
+
+const PATH = "/services/outsystems"
+
+export const metadata = pageMetadata({
+  title: "OutSystems Implementation Services — Premier Partner India",
+  description:
+    "OutSystems Premier Partner in India delivering enterprise apps for finance, energy and insurance — PFC, Suzlon, IndusInd — plus ODC migration and modernization.",
+  path: PATH,
+})
 
 /* ------------------------------------------------------------------ */
 /*  Data                                                               */
 /* ------------------------------------------------------------------ */
+
+const overview: ContentSection[] = [
+  {
+    heading: "Power Finance Corporation (PFC) — Loan Origination System with Financial Covenant Mapping",
+    blocks: [
+      {
+        type: "p",
+        text: "Built and delivered a Loan Management System for Power Finance Corporation covering the full loan lifecycle: origination, sanctions, and financial covenant monitoring. The covenant-mapping layer tracks the financial conditions attached to a sanctioned loan against actual borrower performance — a requirement specific to how infrastructure and energy-sector lending is structured, where covenant breaches need to surface early rather than being caught at the next manual review cycle.",
+      },
+    ],
+  },
+  {
+    heading: "Suzlon — O&M Ticketing and Helpdesk for Turbine Field Operations",
+    blocks: [
+      {
+        type: "p",
+        text: "Built a ticketing and helpdesk system for Suzlon to manage shop-floor complaints related to wind turbine operations and maintenance (O&M). The system gives field and O&M teams a structured way to log, route, and track turbine-related issues, rather than relying on informal channels for problems that affect uptime on live energy infrastructure.",
+      },
+    ],
+  },
+  {
+    heading: "IndusInd Insurance — Franchisee System and Hospital Empanelment Application",
+    blocks: [
+      {
+        type: "p",
+        text: "Built a Franchisee System and a Hospital Empanelment application for IndusInd Insurance. The empanelment application manages the process of bringing hospitals into the insurer's network — evaluation, onboarding, and ongoing empanelment status — a workflow central to how a health insurer builds and maintains its provider network.",
+      },
+    ],
+  },
+  {
+    heading: "What These Three Engagements Have in Common",
+    blocks: [
+      {
+        type: "p",
+        text: "Finance, energy, and insurance are three of the most compliance-heavy sectors an enterprise software vendor can work in, and each of these builds reflects that: covenant tracking for a lending institution, field-operations accountability for energy infrastructure, and network-management workflow for a regulated insurer. This is the kind of sector range that a generic “we build OutSystems apps” positioning doesn't communicate — the actual work spans loan compliance, industrial field service, and healthcare-network administration on a single platform.",
+      },
+    ],
+  },
+  {
+    heading: "Why OutSystems",
+    blocks: [
+      {
+        type: "p",
+        text: "As an OutSystems Premier Partner, VizionForge builds on a platform designed for exactly this profile of client: enterprise organizations that need application delivery speed without giving up the governance, security, and integration depth that BFSI, energy, and insurance environments require. This is also why VizionForge operates as an OutSystems application development company rather than a generalist low-code shop — the platform depth required for covenant tracking or hospital-network management isn't something a light-touch OutSystems implementation partner can deliver without dedicated, sector-aware architects.",
+      },
+    ],
+  },
+  {
+    heading: "Broader OutSystems Practice Capabilities",
+    blocks: [
+      {
+        type: "p",
+        text: "Beyond the three engagements above, VizionForge's OutSystems practice covers the full range of work enterprises typically need from an OutSystems application development company:",
+      },
+      {
+        type: "list",
+        items: [
+          {
+            term: "OutSystems reactive web app development",
+            text: "enterprise-grade reactive web applications built for complex workflows, high user volumes, and integration-heavy environments like the ones described above",
+          },
+          {
+            term: "Enterprise application modernization OutSystems",
+            text: "replatforming legacy .NET, Java, or on-premise systems onto OutSystems without disrupting business-critical operations during cutover",
+          },
+          {
+            term: "OutSystems ODC migration services",
+            text: "guiding clients through the move from OutSystems 11 to OutSystems Developer Cloud (ODC), including portfolio assessment, architecture redesign, and CI/CD pipeline setup",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    heading: "How OutSystems Compares",
+    blocks: [
+      {
+        type: "p",
+        text: "Enterprises running an OutSystems vs Mendix vs Power Apps comparison as part of a platform selection process tend to land on OutSystems for the same reasons reflected in the engagements above — deeper governance controls, more mature integration tooling for regulated environments, and better support for the kind of complex, multi-system workflows that covenant monitoring, field-service ticketing, and network-management applications require. It's a comparison VizionForge gets asked about often enough that it's worth stating directly: for BFSI, energy, and insurance workloads specifically, OutSystems has consistently been the platform that holds up under audit and compliance scrutiny in a way lighter-weight low-code tools have not.",
+      },
+    ],
+  },
+]
+
+const faqs: Faq[] = [
+  {
+    question: "What kind of applications has VizionForge built on OutSystems?",
+    answer:
+      "Production applications spanning loan origination and covenant monitoring (Power Finance Corporation), O&M ticketing for turbine field operations (Suzlon), and franchisee/hospital empanelment systems (IndusInd Insurance).",
+  },
+  {
+    question: "Does VizionForge work with regulated industries?",
+    answer:
+      "Yes — the engagements above cover BFSI/energy-sector lending, industrial energy operations, and health insurance, all sectors with significant compliance and audit requirements.",
+  },
+  {
+    question: "Is VizionForge an OutSystems partner, or does it also build on other stacks?",
+    answer:
+      "VizionForge is an OutSystems Premier Partner India enterprises engage for this category of work, alongside a broader product and services portfolio spanning other stacks (Node.js/React, Microsoft Azure/Power Platform, SAP-integrated builds).",
+  },
+  {
+    question: "Does VizionForge offer OutSystems ODC migration services?",
+    answer:
+      "Yes — as an OutSystems implementation partner, VizionForge supports clients moving from OutSystems 11 to OutSystems Developer Cloud, covering assessment, migration, and cutover.",
+  },
+  {
+    question: "Does VizionForge handle legacy system modernization on OutSystems?",
+    answer:
+      "Yes — enterprise application modernization OutSystems engagements are part of the practice, replatforming legacy systems onto OutSystems for clients in compliance-heavy sectors.",
+  },
+  {
+    question: "How does OutSystems compare to Mendix or Power Apps for enterprise use cases?",
+    answer:
+      "In VizionForge's experience delivering production systems for BFSI, energy, and insurance clients, an OutSystems vs Mendix vs Power Apps comparison generally favors OutSystems on governance depth and enterprise integration — the deciding factors for the regulated engagements described on this page.",
+  },
+]
 
 const heroMetrics = [
   { v: "5★", l: "Marketplace Rating" },
@@ -146,21 +274,23 @@ const caseStudies = [
 
 const products = [
   {
-    stack: "OUTSYSTEMS ODC + REACT + AZURE",
-    name: "SafeOps360 — Enterprise QHSE",
-    desc: "4 modules. 5 RBAC roles. 6 AI capabilities. ISO 45001 aligned. Deployed at Tata Realty — 397+ audits across 25+ project sites.",
-    specs: [
-      { l: "Scale", v: "397+ audits · 25+ sites" },
-      { l: "Stack", v: "React PWA + ODC + Azure ML" },
-    ],
-  },
-  {
     stack: "OUTSYSTEMS ODC",
     name: "LOS/LMS — Loan Origination & Management",
+    href: "/products/los-lms",
     desc: "6-stage origination. 8 loan types. CKYC integration. Parallel legal + project review. Maker-Checker. Auto sanction letters. Covenant monitoring.",
     specs: [
       { l: "Impact", v: "70% TAT ↓ · 90% paperless" },
       { l: "Compliance", v: "RBI + CKYC + CERSAI" },
+    ],
+  },
+  {
+    stack: "OUTSYSTEMS ODC · NATIVE DEPLOYMENT OPTION",
+    name: "SENTIO — Living Bowtie Platform",
+    href: "/products/sentio",
+    desc: "Bowtie risk analysis and barrier management for process safety. Author, Watch and Review layers with human gates. Runs OutSystems-native on ODC, or on ServiceNow or full-stack.",
+    specs: [
+      { l: "Alerting", v: "Signal-to-alert <60 min" },
+      { l: "Deploy", v: "OutSystems ODC native" },
     ],
   },
 ]
@@ -241,17 +371,22 @@ export default function OutSystemsPage() {
               <Badge className="mb-4 bg-[#ff4713]/10 border-[#ff4713]/30 text-[#ff8c5a]">
                 OutSystems Premier Practice
               </Badge>
-              <h1
-                className="font-display font-black text-white animate-fade-up"
-                style={{ fontSize: "clamp(2.2rem, 5vw, 3.6rem)", lineHeight: 1.1 }}
-              >
-                Out<em className="text-[#ff8c5a] italic">Systems</em> Practice
+              <h1 className="font-display font-black text-white animate-fade-up">
+                <span className="block" style={{ fontSize: "clamp(2rem, 4.4vw, 3.2rem)", lineHeight: 1.1 }}>
+                  Out<em className="text-[#ff8c5a] italic">Systems</em> Implementation Services
+                </span>
+                <span className="sr-only"> — </span>
+                <span
+                  className="mt-3 block font-bold text-ice"
+                  style={{ fontSize: "clamp(1.2rem, 2.2vw, 1.6rem)", lineHeight: 1.3 }}
+                >
+                  Enterprise Applications Built and Delivered
+                </span>
               </h1>
               <p className="mt-5 max-w-[560px] text-base leading-relaxed text-ice/80 animate-fade-up-delay-1">
-                We architect, build and migrate enterprise applications on
-                OutSystems — from complex case management for 10,000+ users to
-                government portals. Every engagement led by a Lead Architect,
-                delivered by a 100% certified team.
+                VizionForge is an OutSystems Premier Partner India enterprises across finance, energy, and insurance
+                engage as their OutSystems implementation partner, delivering production applications on the
+                OutSystems low-code platform.
               </p>
               <div className="mt-8 flex flex-wrap gap-3 animate-fade-up-delay-2">
                 <Button asChild size="lg">
@@ -305,6 +440,20 @@ export default function OutSystemsPage() {
         </div>
         <div className="absolute inset-x-0 bottom-0 h-[3px] bg-gold" />
       </section>
+
+      {/* ============================================================ */}
+      {/*  Overview                                                     */}
+      {/* ============================================================ */}
+      <ContentSections
+        label="Production Engagements"
+        intro={
+          <p>
+            Below are production engagements delivered for named clients — not case-study copy, but the actual scope
+            of what was built.
+          </p>
+        }
+        sections={overview}
+      />
 
       {/* ============================================================ */}
       {/*  Tabs                                                         */}
@@ -460,7 +609,11 @@ export default function OutSystemsPage() {
                   <p className="text-[0.65rem] font-bold tracking-[0.15em] uppercase text-[#ff4713] mb-2">
                     {p.stack}
                   </p>
-                  <CardTitle className="text-base mb-2">{p.name}</CardTitle>
+                  <CardTitle className="text-base mb-2">
+                    <Link href={p.href} className="transition-colors hover:text-[#ff4713]">
+                      {p.name}
+                    </Link>
+                  </CardTitle>
                   <CardDescription className="text-sm leading-relaxed mb-4">
                     {p.desc}
                   </CardDescription>
@@ -670,6 +823,39 @@ export default function OutSystemsPage() {
           </SectionWrapper>
         </TabsContent>
       </Tabs>
+
+      <FaqSection faqs={faqs} />
+
+      <PageCta
+        title="Talk to an OutSystems Lead Architect"
+        text="Scope a new enterprise build, an OutSystems 11 to ODC migration, or a legacy modernization with the team behind the PFC, Suzlon and IndusInd Insurance engagements."
+        primary={{ label: "Schedule SA Call", href: "/contact" }}
+        secondary={{ label: "View Case Studies", href: "/case-studies" }}
+        related={[
+          {
+            href: "/products/los-lms",
+            title: "LOS / LMS",
+            description: "Integrated loan origination and management, built on OutSystems ODC.",
+          },
+          {
+            href: "/products/sentio",
+            title: "SENTIO",
+            description: "Living bowtie platform with an OutSystems-native (ODC) deployment option.",
+          },
+          {
+            href: "/products/expense-genie",
+            title: "ExpenseGenie",
+            description: "AI expense management integrated with SAP — built on another stack, Microsoft Azure.",
+          },
+          {
+            href: "/products/safeops360",
+            title: "SafeOps360",
+            description: "Industrial safety and compliance platform — built on another stack, Microsoft Azure.",
+          },
+        ]}
+      />
+
+      <JsonLd data={breadcrumbJsonLd([{ name: "Services", path: "/services" }, { name: "OutSystems", path: PATH }])} />
     </>
   )
 }

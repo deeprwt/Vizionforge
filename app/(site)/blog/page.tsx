@@ -8,7 +8,7 @@ import { getPublishedBlogs } from "@/lib/blog/queries"
 export const revalidate = 300
 
 export const metadata: Metadata = {
-  title: "Blog — VizionForge",
+  title: { absolute: "Blog — VizionForge" },
   description:
     "Insights on low-code delivery, AI-first engineering, OutSystems, Microsoft 365 and ServiceNow from the VizionForge team.",
 }

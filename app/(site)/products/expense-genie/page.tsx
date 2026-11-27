@@ -1,5 +1,3 @@
-"use client"
-
 import Link from "next/link"
 import {
   ArrowRight,
@@ -34,17 +32,180 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardHeader, CardContent, CardTitle, CardDescription } from "@/components/ui/card"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
-import { Separator } from "@/components/ui/separator"
+import ContentSections, { type ContentSection } from "@/components/seo/content-sections"
+import FaqSection from "@/components/seo/faq-section"
+import PageCta from "@/components/seo/page-cta"
+import JsonLd from "@/components/seo/json-ld"
+import { breadcrumbJsonLd, pageMetadata, type Faq } from "@/lib/seo"
+
+const PATH = "/products/expense-genie"
+
+export const metadata = pageMetadata({
+  title: "ExpenseGenie — AI Expense Management Software for SAP",
+  description:
+    "AI expense management software for SAP-driven enterprises. Describe a spend or snap a receipt; ExpenseGenie extracts GST, checks policy and posts to SAP.",
+  path: PATH,
+})
 
 /* ------------------------------------------------------------------ */
 /*  Data                                                               */
 /* ------------------------------------------------------------------ */
 
 const metrics = [
-  { value: "90%", label: "Faster Processing" },
-  { value: "75%", label: "Fewer Errors" },
-  { value: "3x", label: "Faster Reimbursement" },
+  { value: "97%+", label: "Receipt Accuracy" },
+  { value: "<3 sec", label: "Per Receipt" },
+  { value: "Real-Time", label: "SAP Posting" },
   { value: "4 Wk", label: "Go-Live" },
+]
+
+const overview: ContentSection[] = [
+  {
+    heading: "What It Replaces",
+    blocks: [
+      {
+        type: "p",
+        text: "Manual expense filing runs on paper receipts, dropdown-heavy forms, and a finance team manually re-keying data into SAP. ExpenseGenie collapses that into one step using receipt scanning expense automation: describe the expense — by text, voice, or photo — and the system extracts the vendor, amount, GST breakup, date, and category, checks it against policy and budget, and submits it.",
+      },
+    ],
+  },
+  {
+    heading: "How a Claim Moves Through the System",
+    blocks: [
+      {
+        type: "steps",
+        items: [
+          {
+            term: "The employee describes the spend.",
+            text: "A line like “Lunch at BBQ Nation, ₹1,850” or a photo of a receipt is all that's needed.",
+          },
+          {
+            term: "The system extracts the details.",
+            text: "Vendor, amount, GST/CGST/SGST breakup, date, and category are pulled from the input using receipt scanning expense automation built on Azure AI Document Intelligence.",
+          },
+          {
+            term: "Policy, duplicate, and budget checks run automatically.",
+            text: "No manual review queue sits between submission and approval for compliant claims.",
+          },
+          {
+            term: "The claim posts to SAP in real time.",
+            text: "The SAP document number is written back to the original claim, so there's a clean audit trail from receipt to ledger entry.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    heading: "Built to Read Receipts That Other OCR Tools Miss",
+    blocks: [
+      {
+        type: "p",
+        text: "Thermal-faded taxi receipts, crumpled bills, handwritten totals, low-contrast prints — these are where most receipt-scanning tools fall over. ExpenseGenie's receipt scanning expense automation engine, built on Azure AI Document Intelligence, is tuned specifically for this category of input and supports English, Hindi, and regional Indian languages.",
+      },
+      {
+        type: "stats",
+        items: [
+          { value: "97%+", label: "Extraction accuracy on standard receipts" },
+          { value: "94%+", label: "Accuracy on thermal-faded and low-contrast receipts" },
+          { value: "97%+", label: "Category auto-classification accuracy" },
+          { value: "<3 sec", label: "Typical processing time per receipt" },
+        ],
+        caption: "Figures from internal testing.",
+      },
+      {
+        type: "list",
+        items: [
+          {
+            term: "Categories",
+            text: "Food & Meals, Cab/Travel, Telephone, Hotel, Office Supplies, Miscellaneous",
+          },
+          { term: "Supported input formats", text: "JPEG, PNG, PDF, TIFF, BMP, HEIC (up to 50 MB)" },
+        ],
+      },
+    ],
+  },
+  {
+    heading: "Policy and Compliance, Checked Before It Reaches Finance",
+    blocks: [
+      {
+        type: "p",
+        text: "Every claim is checked against employee-grade policy limits, screened for duplicates using image-hash and metadata matching, verified against budget availability, and checked against a vendor blacklist — all before it reaches a human reviewer. This is what lets finance teams review exceptions instead of auditing every claim by hand, and it's a core reason ExpenseGenie functions as automated expense reimbursement software India finance teams can hold up to audit scrutiny.",
+      },
+    ],
+  },
+  {
+    heading: "Built Into the Stack You Already Run",
+    blocks: [
+      {
+        type: "p",
+        text: "ExpenseGenie is designed to sit inside an existing enterprise landscape rather than replace it:",
+      },
+      {
+        type: "list",
+        items: [
+          {
+            term: "SAP",
+            text: "posts approved claims directly, with the SAP document number linked back to the originating claim — the core of ExpenseGenie's role as SAP integrated expense management software",
+          },
+          { term: "HRMS", text: "pulls employee and grade data for policy checks" },
+          { term: "Identity", text: "single sign-on via Azure Active Directory" },
+          {
+            term: "API layer",
+            text: "REST-based integration for travel platforms, corporate card feeds, and internal reporting tools",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    heading: "Security and Data Residency",
+    blocks: [
+      {
+        type: "p",
+        text: "Built on Microsoft Azure — data encrypted at rest and in transit, role-based access control, authentication via Azure Active Directory. Receipt images and extracted data are stored in Azure Blob and Azure SQL within the customer's chosen region, supporting the data residency expectations common in BFSI, real estate, and other regulated Indian enterprise sectors — a requirement any credible automated expense reimbursement software India deployment has to meet.",
+      },
+      {
+        type: "p",
+        text: "Every claim carries a full audit trail: who submitted it, when it passed policy checks, and when it posted to SAP.",
+      },
+    ],
+  },
+  {
+    heading: "Deployment Timeline",
+    blocks: [
+      {
+        type: "p",
+        text: "A typical rollout runs four weeks: policy and grade-structure configuration in week one, SAP and identity-provider integration in week two, category tuning in week three, and a pilot group in week four ahead of full go-live.",
+      },
+    ],
+  },
+]
+
+const faqs: Faq[] = [
+  {
+    question: "Does ExpenseGenie post directly to SAP?",
+    answer:
+      "Yes. As SAP integrated expense management software, approved claims post to SAP in real time, with the SAP document number linked back to the original claim — no middleware or manual journal entries.",
+  },
+  {
+    question: "Does it handle travel expenses as well as single receipts?",
+    answer:
+      "Yes — as AI powered travel and expense software, the same conversational flow covers a single lunch receipt and a multi-city travel expense report, with multi-currency support for cross-border claims.",
+  },
+  {
+    question: "How accurate is the receipt scanning?",
+    answer:
+      "97%+ on standard receipts and 94%+ on thermal-faded or low-contrast receipts, built on Azure AI Document Intelligence, across English, Hindi, and regional Indian languages.",
+  },
+  {
+    question: "Is this in production anywhere?",
+    answer:
+      "Yes — ExpenseGenie's conversational expense layer is live at Tata Realty and Infrastructure Limited (TRIL), running as the front-end feature of their expense management application, integrated with SAP and their HRMS.",
+  },
+  {
+    question: "How long does implementation take?",
+    answer:
+      "Typically four weeks — policy configuration, SAP and identity integration, and a pilot rollout, with no employee training required.",
+  },
 ]
 
 const heroSteps = [
@@ -116,14 +277,14 @@ const nfrSpecs = [
 ]
 
 const comparison = [
-  { metric: "Time to Submit", legacy: "20–30 minutes", genie: "30 seconds", improvement: "40x faster" },
-  { metric: "Data Entry", legacy: "100% manual", genie: "100% AI-automated", improvement: "Zero manual" },
-  { metric: "Categorization", legacy: "Employee guesses", genie: "AI auto-classifies (97%+)", improvement: "97% accuracy" },
-  { metric: "Approval Assist", legacy: "None", genie: "AI spending analysis + recommendations", improvement: "80% faster approvals" },
-  { metric: "ERP Posting", legacy: "Manual / weekly batch", genie: "Real-time to SAP S/4HANA", improvement: "Instant" },
-  { metric: "Error Rate", legacy: "~60% claims have errors", genie: "<5% error rate", improvement: "92% reduction" },
-  { metric: "Reimbursement Cycle", legacy: "2–4 weeks", genie: "3–5 business days", improvement: "3x faster" },
-  { metric: "Admin Hours/Month", legacy: "120+ hours", genie: "~30 hours", improvement: "75% reduction" },
+  { metric: "Time to Submit", legacy: "20–30 minutes", genie: "30 seconds" },
+  { metric: "Data Entry", legacy: "100% manual", genie: "100% AI-automated" },
+  { metric: "Categorization", legacy: "Employee guesses", genie: "AI auto-classifies (97%+)" },
+  { metric: "Approval Assist", legacy: "None", genie: "AI spending analysis + recommendations" },
+  { metric: "ERP Posting", legacy: "Manual / weekly batch", genie: "Real-time to SAP S/4HANA" },
+  { metric: "Error Rate", legacy: "~60% claims have errors", genie: "<5% error rate" },
+  { metric: "Reimbursement Cycle", legacy: "2–4 weeks", genie: "3–5 business days" },
+  { metric: "Admin Hours/Month", legacy: "120+ hours", genie: "~30 hours" },
 ]
 
 const deploymentStack = [
@@ -177,18 +338,26 @@ export default function ExpenseGeniePage() {
               <Badge className="mb-4 bg-purple-500/10 border-purple-400/30 text-purple-300">
                 AI-Powered Expense Management
               </Badge>
-              <h1
-                className="font-display font-black text-white animate-fade-up"
-                style={{ fontSize: "clamp(2.2rem, 5vw, 3.6rem)", lineHeight: 1.1 }}
-              >
-                Expense<em className="text-gold italic">Genie</em>
+              <h1 className="font-display font-black text-white animate-fade-up">
+                <span className="block" style={{ fontSize: "clamp(2.2rem, 5vw, 3.6rem)", lineHeight: 1.1 }}>
+                  Expense<em className="text-gold italic">Genie</em>
+                </span>
+                <span className="sr-only"> — </span>
+                <span
+                  className="mt-3 block font-bold text-ice"
+                  style={{ fontSize: "clamp(1.2rem, 2.2vw, 1.6rem)", lineHeight: 1.3 }}
+                >
+                  AI Expense Management Software, Built for SAP-Driven Enterprises
+                </span>
               </h1>
-              <div className="mt-3 inline-flex items-center gap-2 rounded-md bg-blue-500/10 border border-blue-400/20 px-3 py-1.5 text-xs font-medium text-blue-300">
+              <div className="mt-4 inline-flex items-center gap-2 rounded-md bg-blue-500/10 border border-blue-400/20 px-3 py-1.5 text-xs font-medium text-blue-300">
                 ☁️ Built on Microsoft Azure · Azure AI Document Intelligence · Azure AD
               </div>
-              <p className="mt-5 max-w-[520px] text-base leading-relaxed text-ice/80 animate-fade-up-delay-1">
-                Conversational AI that reads, categorizes, validates and submits expenses.
-                From receipt photo to SAP posting in 30 seconds. Zero forms. Zero training. 4-week go-live.
+              <p className="mt-5 max-w-[540px] text-base leading-relaxed text-ice/80 animate-fade-up-delay-1">
+                ExpenseGenie is AI expense management software that turns expense filing into a conversation. As AI
+                powered travel and expense software, it lets employees describe a spend in plain language or upload a
+                photo of the receipt, and the system reads it, checks it against policy, and submits it — no forms, no
+                dropdowns, no onboarding session required.
               </p>
               <div className="mt-8 flex flex-wrap gap-3 animate-fade-up-delay-2">
                 <Button asChild size="lg">
@@ -236,6 +405,23 @@ export default function ExpenseGeniePage() {
       </section>
 
       {/* ============================================================ */}
+      {/*  Overview                                                     */}
+      {/* ============================================================ */}
+      <ContentSections
+        label="Overview"
+        intro={
+          <p>
+            Deployed in production for Tata Realty and Infrastructure Limited (TRIL), where the expense workflow now
+            runs as an AI-driven front-end layer sitting between SAP and the client&apos;s HRMS, exchanging data with
+            both systems in real time within a single employee request — functioning as SAP integrated expense
+            management software for the live deployment. TRIL also runs{" "}
+            <Link href="/products/safeops360">SafeOps360</Link> for industrial safety and compliance.
+          </p>
+        }
+        sections={overview}
+      />
+
+      {/* ============================================================ */}
       {/*  Tabs                                                         */}
       {/* ============================================================ */}
       <Tabs defaultValue="ai-engine" className="w-full">
@@ -256,7 +442,7 @@ export default function ExpenseGeniePage() {
         <TabsContent value="ai-engine">
           <SectionWrapper
             label="AI-Powered OCR Engine"
-            title={<>100% Accuracy. <em>Even on Thermal-Faded Receipts.</em></>}
+            title={<>Accurate Extraction. <em>Even on Thermal-Faded Receipts.</em></>}
             subtitle="Azure AI Document Intelligence reads what other OCR systems fail on — thermal-faded POS prints, crumpled taxi receipts, low-contrast handwritten bills."
           >
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -463,7 +649,6 @@ export default function ExpenseGeniePage() {
                     <th className="text-left px-4 py-3 font-semibold text-navy/70 text-xs">Metric</th>
                     <th className="text-left px-4 py-3 font-semibold text-navy/70 text-xs">Legacy Tools</th>
                     <th className="text-left px-4 py-3 font-semibold text-gold text-xs">ExpenseGenie</th>
-                    <th className="text-left px-4 py-3 font-semibold text-teal-600 text-xs">Improvement</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -472,25 +657,10 @@ export default function ExpenseGeniePage() {
                       <td className="px-4 py-3 font-medium text-navy text-xs">{row.metric}</td>
                       <td className="px-4 py-3 text-navy/50 text-xs">{row.legacy}</td>
                       <td className="px-4 py-3 font-semibold text-gold text-xs">{row.genie}</td>
-                      <td className="px-4 py-3 font-bold text-teal-600 text-xs">{row.improvement}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-            </div>
-
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
-              {[
-                { value: "90%", label: "Processing Time Reduction", color: "text-gold" },
-                { value: "75%", label: "Fewer Errors & Violations", color: "text-teal-500" },
-                { value: "3x", label: "Faster Reimbursement", color: "text-gold" },
-                { value: "40%", label: "Lower Admin Cost", color: "text-teal-500" },
-              ].map((s) => (
-                <div key={s.label} className="rounded-sm border border-navy/10 p-5 text-center">
-                  <span className={`font-display text-3xl font-bold ${s.color} leading-none block`}>{s.value}</span>
-                  <span className="text-navy/50 text-[0.7rem] font-medium mt-2 block">{s.label}</span>
-                </div>
-              ))}
             </div>
           </SectionWrapper>
         </TabsContent>
@@ -558,6 +728,34 @@ export default function ExpenseGeniePage() {
           </SectionWrapper>
         </TabsContent>
       </Tabs>
+
+      <FaqSection faqs={faqs} />
+
+      <PageCta
+        title="See ExpenseGenie Run on Your Own Receipts"
+        text="Book a 30-minute demo, or scope a four-week pilot with your SAP and HRMS landscape."
+        primary={{ label: "Book a Demo", href: "/contact" }}
+        secondary={{ label: "Book a Pilot", href: "/contact" }}
+        related={[
+          {
+            href: "/products/safeops360",
+            title: "SafeOps360",
+            description: "Industrial safety and compliance — also deployed at Tata Realty (TRIL).",
+          },
+          {
+            href: "/services/microsoft-365",
+            title: "Microsoft 365 & Power Platform",
+            description: "Apps, automation and Microsoft 365 delivery for the enterprise.",
+          },
+          {
+            href: "/products",
+            title: "All Products",
+            description: "Enterprise products for finance, safety, risk and dealer operations.",
+          },
+        ]}
+      />
+
+      <JsonLd data={breadcrumbJsonLd([{ name: "Products", path: "/products" }, { name: "ExpenseGenie", path: PATH }])} />
     </>
   )
 }

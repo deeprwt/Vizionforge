@@ -9,7 +9,9 @@ const Card = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "bg-card border-l-[3px] border-l-gold shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all rounded-sm",
+      // min-w-0 + break-words: long unbroken text (e.g. "Solar/Wind/Hybrid/…")
+      // wraps instead of stretching a grid column past a phone screen.
+      "min-w-0 break-words bg-card border-l-[3px] border-l-gold shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all rounded-sm",
       className
     )}
     {...props}

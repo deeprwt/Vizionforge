@@ -25,13 +25,14 @@ function withScrollableTables(html: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const blog = await getPublishedBlogBySlug(slug)
-  if (!blog) return { title: "Post not found — VizionForge" }
+  if (!blog) return { title: { absolute: "Post not found — VizionForge" } }
 
   const title = blog.seo_title || blog.title
   const description = blog.seo_description || blog.excerpt || undefined
   const image = blog.og_image_url || blog.cover_image_url
   return {
-    title: `${title} — VizionForge`,
+    // absolute: keeps the post title format instead of the root "%s | VizionForge" template.
+    title: { absolute: `${title} — VizionForge` },
     description,
     keywords: blog.tags.length ? blog.tags : undefined,
     authors: blog.author_name ? [{ name: blog.author_name }] : undefined,

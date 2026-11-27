@@ -37,7 +37,11 @@ const outfit = Outfit({
 export const metadata: Metadata = {
   // Resolves relative canonical and Open Graph URLs (e.g. on blog posts).
   metadataBase: new URL(SITE_URL),
-  title: "VizionForge — Low Code · AI-First · Enterprise Delivery",
+  // Pages set their own title; the template adds the brand after it.
+  title: {
+    default: "VizionForge — Low Code · AI-First · Enterprise Delivery",
+    template: "%s | VizionForge",
+  },
   description:
     "A specialized Low-Code and AI-first engineering firm — built to be your trusted enterprise delivery partner across OutSystems, Microsoft and ServiceNow.",
   icons: {
