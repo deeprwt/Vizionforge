@@ -4,6 +4,15 @@ import HeroSection from "@/components/hero-section"
 import SectionWrapper from "@/components/section-wrapper"
 import { Button } from "@/components/ui/button"
 import { Card, CardHeader, CardContent, CardTitle, CardDescription } from "@/components/ui/card"
+import { pageMetadata } from "@/lib/seo"
+
+export const metadata = pageMetadata({
+  title: "Engagement Models | Dedicated Team, Project-Based & Staff Augmentation",
+  absoluteTitle: true,
+  description:
+    "Three ways to work with VizionForge: dedicated teams, fixed-scope project delivery, or staff augmentation — all with weekly transparent reporting.",
+  path: "/engagement",
+})
 
 const phases = [
   { num: "01", title: "Discovery & Kickoff", description: "Stakeholder interviews, backlog review, architecture assessment and sprint-zero planning." },

@@ -41,9 +41,10 @@ import { breadcrumbJsonLd, pageMetadata, type Faq } from "@/lib/seo"
 const PATH = "/products/expense-genie"
 
 export const metadata = pageMetadata({
-  title: "ExpenseGenie — AI Expense Management Software for SAP",
+  title: "ExpenseGenie | AI-Powered Expense Management",
+  absoluteTitle: true,
   description:
-    "AI expense management software for SAP-driven enterprises. Describe a spend or snap a receipt; ExpenseGenie extracts GST, checks policy and posts to SAP.",
+    "Snap a receipt and let AI do the rest — from submission to SAP posting in seconds. 90% faster processing with a 4-week go-live.",
   path: PATH,
 })
 

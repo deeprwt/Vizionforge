@@ -39,9 +39,10 @@ import { breadcrumbJsonLd, pageMetadata, type Faq } from "@/lib/seo"
 const PATH = "/products/los-lms"
 
 export const metadata = pageMetadata({
-  title: "Integrated Loan Origination & Management System (LOS/LMS)",
+  title: "LOS/LMS | Integrated Loan Origination & Management Platform",
+  absoluteTitle: true,
   description:
-    "Loan origination system software and loan management system for NBFC lenders — CKYC onboarding, maker-checker controls, sanctions and covenant monitoring.",
+    "End-to-end digital lending platform with CKYC onboarding, parallel review and covenant monitoring. 70% faster TAT, 90% paperless.",
   path: PATH,
 })
 

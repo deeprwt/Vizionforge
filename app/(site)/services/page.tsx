@@ -13,6 +13,15 @@ import HeroSection from "@/components/hero-section"
 import SectionWrapper from "@/components/section-wrapper"
 import { Card, CardHeader, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
+import { pageMetadata } from "@/lib/seo"
+
+export const metadata = pageMetadata({
+  title: "Enterprise Services | OutSystems, Microsoft 365 & ServiceNow",
+  absoluteTitle: true,
+  description:
+    "One certified team delivering across OutSystems, Microsoft 365/Power Platform and ServiceNow — with the integration and governance enterprises need.",
+  path: "/services",
+})
 
 /* ------------------------------------------------------------------ */
 /*  Practice cards                                                     */

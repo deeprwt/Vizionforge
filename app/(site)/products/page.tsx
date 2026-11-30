@@ -3,6 +3,15 @@ import { ArrowRight } from "lucide-react"
 import HeroSection from "@/components/hero-section"
 import SectionWrapper from "@/components/section-wrapper"
 import { Card, CardHeader, CardContent, CardTitle, CardDescription } from "@/components/ui/card"
+import { pageMetadata } from "@/lib/seo"
+
+export const metadata = pageMetadata({
+  title: "Enterprise Products | ExpenseGenie, SafeOps360, SENTIO, LOS/LMS",
+  absoluteTitle: true,
+  description:
+    "In-house built, production-ready products: AI expense management, QHSE safety intelligence, risk bowtie monitoring and digital loan origination.",
+  path: "/products",
+})
 
 const products = [
   {

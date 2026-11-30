@@ -34,9 +34,10 @@ import { breadcrumbJsonLd, pageMetadata, type Faq } from "@/lib/seo"
 const PATH = "/services/outsystems"
 
 export const metadata = pageMetadata({
-  title: "OutSystems Implementation Services — Premier Partner India",
+  title: "OutSystems Practice | Enterprise Low-Code Application Delivery",
+  absoluteTitle: true,
   description:
-    "OutSystems Premier Partner in India delivering enterprise apps for finance, energy and insurance — PFC, Suzlon, IndusInd — plus ODC migration and modernization.",
+    "5-star rated OutSystems partner. Enterprise app development, legacy migration, case management/BPM and ODC modernization from a 100% certified team.",
   path: PATH,
 })
 

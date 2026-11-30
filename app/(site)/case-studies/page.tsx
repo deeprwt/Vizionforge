@@ -1,6 +1,15 @@
 import HeroSection from "@/components/hero-section"
 import SectionWrapper from "@/components/section-wrapper"
 import { Card, CardHeader, CardContent, CardTitle, CardDescription } from "@/components/ui/card"
+import { pageMetadata } from "@/lib/seo"
+
+export const metadata = pageMetadata({
+  title: "Case Studies | Real Enterprise Delivery Outcomes",
+  absoluteTitle: true,
+  description:
+    "See measurable results across OutSystems, Microsoft 365 and ServiceNow engagements — from 70% MTTR reduction to 15x faster government processing.",
+  path: "/case-studies",
+})
 
 const caseStudies = [
   {
