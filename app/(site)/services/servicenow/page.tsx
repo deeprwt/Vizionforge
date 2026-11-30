@@ -34,9 +34,10 @@ import { breadcrumbJsonLd, pageMetadata, type Faq } from "@/lib/seo"
 const PATH = "/services/servicenow"
 
 export const metadata = pageMetadata({
-  title: "ServiceNow Implementation Partner India & Agentic AI",
+  title: "ServiceNow & Agentic AI Services | VizionForge",
+  absoluteTitle: true,
   description:
-    "ServiceNow implementation partner in India for ITSM, HRSD, Integration Hub and Now Assist agentic AI — 70% MTTR reduction, 90% of P3/P4 tickets auto-resolved.",
+    "ITSM, HRSD, ITOM and agentic AI on ServiceNow. Autonomous agents resolve 90% of P3/P4 incidents and cut MTTR by 70%.",
   path: PATH,
 })
 

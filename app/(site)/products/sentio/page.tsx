@@ -37,9 +37,10 @@ import { breadcrumbJsonLd, pageMetadata, type Faq } from "@/lib/seo"
 const PATH = "/products/sentio"
 
 export const metadata = pageMetadata({
-  title: "SENTIO — Living Bowtie Risk Analysis Software",
+  title: "SENTIO | The Living Bowtie Risk Management Platform",
+  absoluteTitle: true,
   description:
-    "SENTIO is bowtie risk analysis and barrier management software for process safety: live barrier health scores and human-gated pre-alerts in under 60 minutes.",
+    "Turn static bowtie risk frameworks into continuously monitored, human-gated operating instruments with sub-60-minute signal-to-alert response.",
   path: PATH,
 })
 

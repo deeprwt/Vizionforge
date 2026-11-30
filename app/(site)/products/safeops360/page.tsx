@@ -41,9 +41,10 @@ import { breadcrumbJsonLd, pageMetadata, type Faq } from "@/lib/seo"
 const PATH = "/products/safeops360"
 
 export const metadata = pageMetadata({
-  title: "SafeOps360 — QHSE & Industrial Safety Software for India",
+  title: "SafeOps360 | Enterprise QHSE & Safety Intelligence Platform",
+  absoluteTitle: true,
   description:
-    "SafeOps360 is QHSE software for Indian manufacturing: incidents, permits, LOTO, HIRA, audits, BRSR and enterprise risk on one iGRC-led safety platform.",
+    "Quality audits, ISO 45001 EHS, MIS dashboards and AI-powered safety intelligence — deployed across 25+ construction and infrastructure projects.",
   path: PATH,
 })
 

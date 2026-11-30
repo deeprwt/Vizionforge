@@ -4,6 +4,15 @@ import SectionWrapper from "@/components/section-wrapper"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { ArrowRight } from "lucide-react"
+import { pageMetadata } from "@/lib/seo"
+
+export const metadata = pageMetadata({
+  title: "About VizionForge | Certified OutSystems, Microsoft & ServiceNow Team",
+  absoluteTitle: true,
+  description:
+    "Meet VizionForge: an advisory-first engineering firm with 33+ certified professionals, an Advisory Technical Board, and an in-house training academy.",
+  path: "/about",
+})
 
 const stats = [
   { value: "150+", label: "Collective Years MNC & Global Exp." },

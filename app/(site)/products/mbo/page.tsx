@@ -12,9 +12,10 @@ import { breadcrumbJsonLd, pageMetadata, type Faq } from "@/lib/seo"
 const PATH = "/products/mbo"
 
 export const metadata = pageMetadata({
-  title: "MBO — OEM Agnostic Dealer Management Software for India",
+  title: "MBO Dealer Management Software | VizionForge",
+  absoluteTitle: true,
   description:
-    "MBO is dealer management software India dealers use to run inventory, sales, service and GST-compliant finance on one OEM agnostic dealer management system.",
+    "End-to-end dealership operations platform — inventory, sales, service and finance in one OEM-agnostic, cloud-native SaaS solution.",
   path: PATH,
 })
 

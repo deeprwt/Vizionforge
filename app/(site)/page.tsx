@@ -7,6 +7,15 @@ import HomeVideoHero from "@/components/home-video-hero"
 import SectionWrapper from "@/components/section-wrapper"
 import { Marquee } from "@/components/ui/marquee"
 import { ArrowRight } from "lucide-react"
+import { pageMetadata } from "@/lib/seo"
+
+export const metadata = pageMetadata({
+  title: "VizionForge | Low-Code & AI-First Enterprise Delivery Partner",
+  absoluteTitle: true,
+  description:
+    "Enterprise delivery across OutSystems, Microsoft 365 and ServiceNow. 150+ years combined experience, 30+ enterprise apps delivered, 5-star OutSystems rating.",
+  path: "/",
+})
 
 const stats = [
   { value: "150+", label: "Collective Years\nMNC & Global Exp." },
